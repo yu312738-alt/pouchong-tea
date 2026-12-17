@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>包種茶組-線上策展</title>
+  <meta property="og:title" content="包種茶組-線上策展">
+  <meta property="og:description" content="田頭到巷弄：木柵及馬明潭土地公廟的都市開發變遷史">
+  <style>
+    :root {
+      --bg-color: #f6f4ef;
+      --card-bg: #ffffff;
+      --primary: #8b3a2b;      /* 廟宇磚紅 */
+      --secondary: #3d5a45;    /* 木柵茶山綠 */
+      --accent: #c8963e;       /* 香火金 */
+      --text-main: #2c2c2c;
+      --text-muted: #666666;
+      --border: #e0dcd3;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Noto Serif TC", "Microsoft JhengHei", serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* 導覽列 */
+    nav {
+      position: sticky;
+      top: 0;
+      background: rgba(246, 244, 239, 0.95);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+    }
+
+    nav .logo {
+      font-weight: bold;
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      font-family: sans-serif;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      transition: color 0.3s;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    /* 主視覺 Hero */
+    header {
+      background: linear-gradient(rgba(28, 20, 18, 0.65), rgba(28, 20, 18, 0.82)),
+                  url("lantern-bg.jpg") center/cover no-repeat;
+      background-color: #2b211e;
+      color: #fff;
+      padding: 115px 10% 100px;
+      text-align: center;
+    }
+
+    header .eyebrow {
+      font-size: 1.2rem;
+      color: var(--accent);
+      letter-spacing: 4px;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 2.6rem;
+      margin-bottom: 22px;
+      letter-spacing: 3px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+    }
+
+    header p.subtitle {
+      max-width: 720px;
+      margin: 0 auto;
+      color: #f4f0e8;
+      font-size: 1.05rem;
+    }
+
+    /* 通用區塊與低調裝飾底圖 */
+    section {
+      position: relative;
+      padding: 76px 14%;
+      max-width: 1380px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+
+    #landscape,
+    #stories {
+      overflow: visible;
+    }
+
+    section > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .bg-decor {
+      position: absolute;
+      inset: 0;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+      opacity: 0.075;
+      filter: grayscale(35%) sepia(22%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bg-decor-landscape {
+      background-image: url("muzha-relief.jpg");
+      opacity: 0.065;
+    }
+
+    .bg-decor-compare {
+      background-image: url("mamingtan-censer.jpg");
+      opacity: 0.06;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 45px;
+    }
+
+    .section-title span {
+      display: block;
+      font-family: sans-serif;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: bold;
+      letter-spacing: 2px;
+      margin-bottom: 6px;
+    }
+
+    .section-title h2 {
+      font-size: 1.9rem;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      max-width: 780px;
+      margin: 0 auto;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    /* 可點擊的背景補充／田調照片連結 */
+    .info-link {
+      color: var(--primary);
+      font-weight: bold;
+      text-decoration: none;
+      border-bottom: 1px dashed var(--primary);
+      cursor: pointer;
+      padding: 0 2px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .info-link:hover {
+      background-color: rgba(139, 58, 43, 0.1);
+      color: #632419;
+    }
+
+    .track-card.mamingtan .info-link {
+      color: #9a6d1f;
+      border-bottom-color: #9a6d1f;
+    }
+
+    .track-card.mamingtan .info-link:hover {
+      background-color: rgba(200, 150, 62, 0.16);
+      color: #734f12;
+    }
+
+    /* 展區一：空間變遷（強化版垂直時間軸） */
+    .timeline-wrapper {
+      position: relative;
+      padding-left: 36px;
+      margin-left: 12px;
+    }
+
+    .timeline-wrapper::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 36px;
+      bottom: 36px;
+      width: 3px;
+      background: linear-gradient(to bottom, var(--primary), var(--accent));
+      border-radius: 3px;
+    }
+
+    .timeline-stage {
+      position: relative;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 12px;
+      padding: 28px 30px;
+      margin-bottom: 44px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      border-left: 5px solid var(--primary, #8b3a2b);
+    }
+
+    .timeline-stage::before {
+      content: "";
+      position: absolute;
+      left: -38px;
+      top: 30px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--primary, #8b3a2b);
+      border: 4px solid var(--bg-color, #f6f4ef);
+      box-shadow: 0 0 0 2px var(--accent, #c8963e);
+      z-index: 2;
+    }
+
+    /* 外緣斜放相框：左右錯落高度，自然飄出 */
+    .stage-tilt-photo {
+      position: absolute;
+      width: 136px;
+      background: #fff;
+      padding: 5px 5px 7px;
+      border-radius: 8px;
+      box-shadow: 0 10px 22px rgba(28, 20, 18, 0.16);
+      cursor: pointer;
+      z-index: 4;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .stage-tilt-photo.tilt-left {
+      top: 120px;
+      left: -158px;
+      transform: rotate(-10deg);
+      border: 2px solid var(--primary);
+    }
+
+    .stage-tilt-photo.tilt-left:hover {
+      transform: rotate(-3deg) scale(1.05);
+      box-shadow: 0 14px 28px rgba(28, 20, 18, 0.22);
+    }
+
+    .stage-tilt-photo.tilt-left-lower {
+      top: 340px;
+      left: -154px;
+      transform: rotate(7deg);
+      border: 2px solid var(--secondary);
+    }
+
+    .stage-tilt-photo.tilt-left-lower:hover {
+      transform: rotate(2deg) scale(1.05);
+      box-shadow: 0 14px 28px rgba(28, 20, 18, 0.22);
+    }
+
+    .stage-tilt-photo.tilt-right {
+      top: 34px;
+      right: -152px;
+      transform: rotate(10deg);
+      border: 2px solid var(--accent);
+    }
+
+    .stage-tilt-photo.tilt-right:hover {
+      transform: rotate(3deg) scale(1.05);
+      box-shadow: 0 14px 28px rgba(28, 20, 18, 0.22);
+    }
+
+    .stage-tilt-photo.tilt-right-lower {
+      top: 285px;
+      right: -150px;
+      transform: rotate(-8deg);
+      border: 2px solid var(--accent);
+    }
+
+    .stage-tilt-photo.tilt-right-lower:hover {
+      transform: rotate(-2deg) scale(1.05);
+      box-shadow: 0 14px 28px rgba(28, 20, 18, 0.22);
+    }
+
+    .stage-tilt-photo img {
+      display: block;
+      width: 100%;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 5px;
+    }
+
+    .stage-tilt-caption {
+      display: block;
+      margin-top: 5px;
+      text-align: center;
+      font-family: sans-serif;
+      font-size: 0.72rem;
+      color: #5c4944;
+      line-height: 1.25;
+    }
+
+    .stage-header {
+      border-bottom: 1px solid #ece5da;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+
+    .stage-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .stage-badge {
+      display: inline-block;
+      background: var(--accent, #c8963e);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: bold;
+      letter-spacing: 1.5px;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+    }
+
+    .stage-period {
+      font-size: 0.85rem;
+      font-family: sans-serif;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+    }
+
+    .stage-header h3 {
+      font-size: 1.4rem;
+      color: #2b211e;
+      margin: 4px 0 8px;
+    }
+
+    .stage-context {
+      color: #5a4e48;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      margin: 0;
+    }
+
+    .dual-tracks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .track-card {
+      position: relative;
+      padding: 20px 22px;
+      border-radius: 8px;
+      line-height: 1.7;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      overflow: hidden;
+    }
+
+    .track-body {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .track-card.muzha {
+      background-color: #fdf8f6;
+      border: 1px solid #ebd7d2;
+    }
+
+    .track-card.muzha .track-title {
+      color: var(--primary, #8b3a2b);
+    }
+
+    .track-card.muzha .interview-quote {
+      border-left-color: var(--primary, #8b3a2b);
+      background: rgba(139, 58, 43, 0.05);
+    }
+
+    .track-card.mamingtan {
+      background-color: #fcfaf4;
+      border: 1px solid #ebe1c8;
+    }
+
+    .track-card.mamingtan .track-title {
+      color: #9a6d1f;
+    }
+
+    .track-card.mamingtan .interview-quote {
+      border-left-color: var(--accent, #c8963e);
+      background: rgba(200, 150, 62, 0.08);
+    }
+
+    .track-title {
+      font-weight: bold;
+      font-size: 1.05rem;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+
+    .track-title::before {
+      content: "";
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .track-card.muzha .track-title::before {
+      background-color: var(--primary, #8b3a2b);
+      border-radius: 2px;
+    }
+
+    .track-card.mamingtan .track-title::before {
+      background-color: var(--accent, #c8963e);
+      transform: rotate(45deg);
+    }
+
+    .track-card p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #3d332f;
+    }
+
+    /* 讓引文在卡片下方剩餘空間垂直置中 */
+    .quote-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .interview-quote {
+      width: 100%;
+      padding: 12px 14px;
+      border-left: 3px solid var(--primary);
+      border-radius: 0 6px 6px 0;
+      font-size: 0.9rem;
+      color: #3b302b;
+      text-align: left;
+    }
+
+    .interview-quote .quote-meta {
+      display: block;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: sans-serif;
+    }
+
+    /* 卡片內純照片展示（無文字、無框線、無點擊放大） */
+    .stage-decor-strip {
+      margin-top: 14px;
+    }
+
+    .stage-decor-strip img {
+      display: block;
+      width: 100%;
+      max-width: 240px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid #e0dcd3;
+    }
+
+    /* 展區二：雙廟互動對照 */
+    .tab-buttons {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 10px 22px;
+      border: 1px solid var(--primary);
+      background: rgba(255, 255, 255, 0.85);
+      color: var(--primary);
+      cursor: pointer;
+      border-radius: 25px;
+      font-size: 0.95rem;
+      font-family: sans-serif;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active,
+    .tab-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(139, 58, 43, 0.18);
+    }
+
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .temple-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 251, 248, 0.96) 100%);
+      border-radius: 12px;
+      padding: 32px 30px;
+      border: 1px solid var(--border);
+      border-top: 5px solid var(--secondary);
+      box-shadow: 0 8px 24px rgba(28, 20, 18, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .temple-card.small-temple {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(253, 249, 247, 0.96) 100%);
+      border-top-color: var(--primary);
+    }
+
+    .temple-badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 6px;
+      background: #eef3ef;
+      color: var(--secondary);
+      border: 1px solid #d5e0d7;
+      font-family: sans-serif;
+      letter-spacing: 0.5px;
+      margin-bottom: 14px;
+    }
+
+    .small-temple .temple-badge {
+      background: #f9efec;
+      color: var(--primary);
+      border-color: #ebd3cd;
+    }
+
+    .temple-card h3 {
+      font-size: 1.38rem;
+      line-height: 1.45;
+      color: #261e1b;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #ece6dc;
+    }
+
+    .temple-point {
+      position: relative;
+      padding-left: 18px;
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+      line-height: 1.8;
+      color: #362f2c;
+    }
+
+    .temple-point:last-child {
+      margin-bottom: 0;
+    }
+
+    .temple-point::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 10px;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      background: var(--secondary);
+    }
+
+    .small-temple .temple-point::before {
+      background: var(--primary);
+      transform: rotate(45deg);
+    }
+
+    .temple-point strong {
+      color: #221b18;
+    }
+
+    /* 展區三：田野口述卡片＋外緣完全不重疊的神像／點燈小圖 */
+    .story-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+
+    .story-card-wrap {
+      position: relative;
+      display: flex;
+    }
+
+    .story-card-wrap.align-right {
+      padding-right: 152px;
+    }
+
+    .story-card-wrap.align-left {
+      padding-left: 152px;
+    }
+
+    .story-statue-badge {
+      position: absolute;
+      width: 132px;
+      height: 92px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+      padding: 4px;
+      box-shadow: 0 8px 20px rgba(28, 20, 18, 0.14);
+      z-index: 3;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .story-statue-badge:hover {
+      transform: scale(1.04);
+      box-shadow: 0 12px 26px rgba(28, 20, 18, 0.22);
+    }
+
+    .story-statue-badge img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 7px;
+      display: block;
+    }
+
+    .story-card-wrap.align-right .story-statue-badge {
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 2px solid var(--accent);
+    }
+
+    .story-card-wrap.align-right .story-statue-badge:hover {
+      transform: translateY(-50%) scale(1.04);
+    }
+
+    .story-card-wrap.align-left .story-statue-badge {
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      border: 2px solid var(--primary);
+    }
+
+    .story-card-wrap.align-left .story-statue-badge:hover {
+      transform: translateY(-50%) scale(1.04);
+    }
+
+    .story-card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(252, 251, 248, 0.99) 100%);
+      padding: 26px 28px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--accent);
+      box-shadow: 0 6px 20px rgba(28, 20, 18, 0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .story-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(28, 20, 18, 0.09);
+    }
+
+    .story-card.from-muzha {
+      border-top-color: var(--primary);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(253, 248, 246, 0.99) 100%);
+    }
+
+    .story-card.from-mamingtan {
+      border-top-color: var(--accent);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(252, 250, 244, 0.99) 100%);
+    }
+
+    .story-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .story-num {
+      font-family: sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--text-muted);
+    }
+
+    .story-temple-pill {
+      font-family: sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 20px;
+    }
+
+    .story-card.from-mamingtan .story-temple-pill {
+      background: rgba(200, 150, 62, 0.14);
+      color: #8f6418;
+      border: 1px solid rgba(200, 150, 62, 0.35);
+    }
+
+    .story-card.from-muzha .story-temple-pill {
+      background: rgba(139, 58, 43, 0.09);
+      color: var(--primary);
+      border: 1px solid rgba(139, 58, 43, 0.25);
+    }
+
+    .story-card h4 {
+      color: #261e1b;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eee8de;
+      font-size: 1.18rem;
+      line-height: 1.45;
+    }
+
+    .story-card p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      color: #3a322e;
+      margin: 0;
+    }
+
+    /* 團隊分工表區塊 */
+    #credits {
+      padding-top: 48px;
+      padding-bottom: 84px;
+    }
+
+    .credits-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1040px;
+      margin: 0 auto;
+    }
+
+    .credit-card {
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 12px;
+      padding: 24px 22px;
+      box-shadow: 0 6px 18px rgba(28, 20, 18, 0.05);
+    }
+
+    .credit-card.mamingtan-credit {
+      border-top-color: var(--accent);
+    }
+
+    .credit-card.web-credit {
+      border-top-color: var(--secondary);
+    }
+
+    .credit-card h3 {
+      font-size: 1.12rem;
+      color: #261e1b;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #ece6dc;
+    }
+
+    .credit-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.94rem;
+      color: #362f2c;
+    }
+
+    .credit-list li {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      line-height: 1.55;
+    }
+
+    .credit-role {
+      color: #4a4038;
+    }
+
+    .credit-name {
+      font-weight: bold;
+      color: var(--primary);
+      white-space: nowrap;
+    }
+
+    .credit-card.mamingtan-credit .credit-name {
+      color: #9a6d1f;
+    }
+
+    .credit-card.web-credit .credit-name {
+      color: var(--secondary);
+    }
+
+    /* 美化版彈跳小視窗（Modal） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(28, 20, 18, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #fbf9f5;
+      max-width: 560px;
+      width: 100%;
+      border-radius: 14px;
+      padding: 28px 30px 24px;
+      box-shadow: 0 16px 40px rgba(28, 20, 18, 0.28);
+      border-top: 5px solid var(--secondary);
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-box.photo-only {
+      max-width: 680px;
+      padding: 22px 24px 20px;
+      border-top-color: var(--primary);
+    }
+
+    .modal-box.photo-only .modal-eyebrow {
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+
+    .modal-eyebrow {
+      font-family: sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: var(--accent);
+      font-weight: bold;
+      margin-bottom: 6px;
+    }
+
+    .modal-box h3 {
+      font-size: 1.32rem;
+      color: #2b211e;
+      margin-bottom: 14px;
+      padding-right: 28px;
+      line-height: 1.4;
+    }
+
+    .modal-photo-wrap {
+      display: none;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid #e6dfd3;
+      background: #f3efe6;
+      margin-bottom: 14px;
+    }
+
+    .modal-photo-wrap.has-photo {
+      display: block;
+    }
+
+    .modal-photo-wrap img {
+      display: block;
+      width: 100%;
+      max-height: 65vh;
+      object-fit: contain;
+    }
+
+    .modal-box p {
+      font-size: 0.95rem;
+      color: #362e2a;
+      line-height: 1.8;
+      margin-bottom: 12px;
+    }
+
+    .modal-note {
+      margin-top: 10px;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      background: #f3efe6;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 8px 8px 0;
+      font-size: 0.87rem;
+      line-height: 1.72;
+      color: #4a4038;
+    }
+
+    .modal-note strong {
+      color: #8f6418;
+    }
+
+    .modal-source {
+      font-size: 0.8rem;
+      color: #787067;
+      font-family: sans-serif;
+      border-top: 1px solid #e6dfd3;
+      padding-top: 12px;
+      line-height: 1.6;
+    }
+
+    .modal-top-close {
+      position: absolute;
+      top: 18px;
+      right: 20px;
+      width: 32px;
+      height: 32px;
+      border: none;
+      border-radius: 50%;
+      background: transparent;
+      color: #787067;
+      font-size: 1.3rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .modal-top-close:hover {
+      background: rgba(139, 58, 43, 0.08);
+      color: var(--primary);
+    }
+
+    .modal-close-btn {
+      margin-top: 12px;
+      padding: 8px 20px;
+      border: none;
+      border-radius: 6px;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .modal-close-btn:hover {
+      background: #732e21;
+    }
+
+    /* 頁尾（含低調背景裝飾） */
+    footer {
+      position: relative;
+      background: #2c2825 url("mamingtan-furnace.jpg") center/cover no-repeat;
+      color: #bfb8ae;
+      text-align: center;
+      padding: 44px 10%;
+      font-size: 0.88rem;
+      font-family: sans-serif;
+      overflow: hidden;
+    }
+
+    footer::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(34, 29, 26, 0.9);
+      z-index: 1;
+    }
+
+    footer p {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 平板與手機響應式設計 */
+    @media (max-width: 960px) {
+      .credits-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      section {
+        padding: 64px 7%;
+      }
+
+      .stage-tilt-photo {
+        position: static;
+        display: inline-block;
+        width: 122px;
+        margin: 0 10px 14px 0;
+      }
+
+      .stage-tilt-photo.tilt-left {
+        transform: rotate(-6deg);
+      }
+
+      .stage-tilt-photo.tilt-left-lower {
+        transform: rotate(5deg);
+      }
+
+      .stage-tilt-photo.tilt-right {
+        transform: rotate(6deg);
+      }
+
+      .stage-tilt-photo.tilt-right-lower {
+        transform: rotate(-5deg);
+      }
+
+      .timeline-wrapper {
+        padding-left: 26px;
+        margin-left: 4px;
+      }
+
+      .timeline-wrapper::before {
+        left: 5px;
+      }
+
+      .timeline-stage::before {
+        left: -28px;
+        width: 14px;
+        height: 14px;
+      }
+
+      .dual-tracks,
+      .compare-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .story-card-wrap.align-right,
+      .story-card-wrap.align-left {
+        padding-left: 0;
+        padding-right: 0;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .story-statue-badge {
+        position: static;
+        transform: none !important;
+        width: 124px;
+        height: 84px;
+        align-self: flex-end;
+      }
+
+      .story-card-wrap.align-left .story-statue-badge {
+        align-self: flex-start;
+      }
+
+      .timeline-stage,
+      .temple-card,
+      .story-card,
+      .credit-card {
+        padding: 22px 18px;
+      }
+
+      .modal-box {
+        padding: 24px 20px 20px;
+      }
+
+      header h1 {
+        font-size: 1.8rem;
+      }
+
+      nav ul {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">►包種茶組‑木柵線土地公廟</div>
+    <ul>
+      <li><a href="#intro">故事起點</a></li>
+      <li><a href="#landscape">地景變遷</a></li>
+      <li><a href="#compare">雙廟命運對照</a></li>
+      <li><a href="#stories">精神寄託</a></li>
+      <li><a href="#credits">團隊分工</a></li>
+    </ul>
+  </nav>
+
+  <header id="intro">
+    <p class="eyebrow">從田頭走到巷弄</p>
+    <h1>土地公跟著木柵一起長大</h1>
+    <p class="subtitle">當木柵的茶園與三合院被集合住宅、社會住宅與捷運取代，<br>兩座同在木柵的土地公廟，如何在都市開發的浪潮下走出截然不同的生存軌跡？</p>
+  </header>
+
+  <section id="landscape" class="container">
+    <div class="bg-decor bg-decor-landscape" aria-hidden="true"></div>
+    <div class="section-title">
+      <h2>空間變遷：木柵地景的三個階段</h2>
+      <p>同樣經歷木柵從農村走向都市化的浪潮，兩座土地公廟卻在土地產權與聚落變動中走出了截然不同的軌跡</p>
+    </div>
+
+    <div class="timeline-wrapper">
+      <!-- 階段一：左右外緣斜放照片 -->
+      <div class="timeline-stage">
+        <div class="stage-tilt-photo tilt-left" title="木柵福德宮浮雕" onclick="openPhotoLightbox('muzha-relief.jpg', '木柵福德宮｜浮雕')">
+          <img src="muzha-relief.jpg" alt="木柵福德宮浮雕" onerror="this.parentElement.style.display='none'">
+          <span class="stage-tilt-caption">木柵・浮雕</span>
+        </div>
+
+        <div class="stage-tilt-photo tilt-left-lower" title="馬明潭福德宮石獅" onclick="openPhotoLightbox('mamingtan-lion.jpg', '馬明潭福德宮｜石獅')">
+          <img src="mamingtan-lion.jpg" alt="馬明潭福德宮石獅" onerror="this.parentElement.style.display='none'">
+          <span class="stage-tilt-caption">馬明潭・石獅</span>
+        </div>
+
+        <div class="stage-tilt-photo tilt-right" title="馬明潭福德宮香爐" onclick="openPhotoLightbox('mamingtan-censer.jpg', '馬明潭福德宮｜香爐', '從田埂邊小草寮一路陪伴聚落至今的香火印記。')">
+          <img src="mamingtan-censer.jpg" alt="馬明潭福德宮香爐" onerror="this.parentElement.style.display='none'">
+          <span class="stage-tilt-caption">馬明潭・香爐</span>
+        </div>
+
+        <div class="stage-header">
+          <div class="stage-meta-row">
+            <span class="stage-badge">STAGE 01｜農業與聚落時期</span>
+            <span class="stage-period">清代至戰後初期／早期聚落</span>
+          </div>
+          <h3>茶園、水田與散村守護神</h3>
+          <p class="stage-context">早期的木柵以<a class="info-link" onclick="openInfoModal('tea')">茶園</a>、水田與三合院聚落為主，土地公廟多建於田頭水尾或聚落入口，是農民祈求收成與日常議事的生活核心。</p>
+        </div>
+        <div class="dual-tracks">
+          <div class="track-card muzha">
+            <div class="track-body">
+              <div class="track-title">
+                <span>木柵福德宮（<a class="info-link" onclick="openInfoModal('muzha-age')">約三百多年</a>歷史）</span>
+              </div>
+              <p>最早為石頭間一根<a class="info-link" onclick="openInfoModal('cement-pillar')">水泥柱</a>（早期舊神像仍留置於廟後方與櫻花公園相隔的牆面一帶），後山原有茶園與製茶。</p>
+              <div class="quote-area">
+                <div class="interview-quote">
+                  「這個300多年的時候，他們就是有弄一根水泥柱當土地公，然後慢慢的香火很盛。」
+                  <span class="quote-meta">—— 木柵福德宮委員與信眾</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="track-card mamingtan">
+            <div class="track-body">
+              <div class="track-title">馬明潭福德宮（聚落田間信仰）</div>
+              <p>據廟誌約清末前後起源，早期是田埂邊小草寮，周邊為三合院聚落與空地，由鄰近住戶輪流當爐主照料。</p>
+              <div class="quote-area">
+                <div class="interview-quote">
+                  「以前這邊也都是田……最早期就是田間土地公廟，在田埂邊很小一間。」
+                  <span class="quote-meta">—— 馬明潭土地公廟主委 高小姐</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 階段二：左右外緣斜放照片 -->
+      <div class="timeline-stage">
+        <div class="stage-tilt-photo tilt-left" title="木柵福德宮彩繪整修樂捐芳名錄" onclick="openPhotoLightbox('muzha-painting-list.jpg', '木柵福德宮｜彩繪整修樂捐芳名錄', '廟宇修繕與逐戶募款刻名紀錄的田調實拍。')">
+          <img src="muzha-painting-list.jpg" alt="木柵福德宮彩繪整修樂捐芳名錄" onerror="this.parentElement.style.display='none'">
+          <span class="stage-tilt-caption">木柵・樂捐芳名錄</span>
+        </div>
+
+        <div class="stage-tilt-photo tilt-left-lower" title="馬明潭福德宮壬午年整修建工程捐獻芳名錄" onclick="openPhotoLightbox('mamingtan-renwu-list.jpg', '馬明潭福德宮｜壬午年整修建工程捐獻芳名錄', '記錄整修建工程與地方參與脈絡的芳名錄實拍。')">
+          <img src="mamingtan-renwu-list.jpg" alt="馬明潭福德宮壬午年整修建工程捐獻芳名錄" onerror="this.parentElement.style.display='none'">
+          <span class="stage-tilt-caption">馬明潭・壬午年芳名錄</span>
+        </div>
+
+        <div class="stage-tilt-photo tilt-right" title="馬明潭福德宮乙未年屋頂修建捐獻芳名錄" onclick="openPhotoLightbox('mamingtan-yimei-list.jpg', '馬明潭福德宮｜乙未年屋頂修建捐獻芳名錄', '見證屋頂修建與聚落集資參與的芳名錄實拍。')">
+          <img src="mamingtan-yimei-list.jpg" alt="馬明潭福德宮乙未年屋頂修建捐獻芳名錄" onerror="this.parentElement.style.display='none'">
+          <span class="stage-tilt-caption">馬明潭・乙未年芳名錄</span>
+        </div>
+
+        <div class="stage-tilt-photo tilt-right-lower" title="木柵福德宮樑上彩繪" onclick="openPhotoLightbox('muzha-beam-painting.jpg', '木柵福德宮｜樑上彩繪')">
+          <img src="muzha-beam-painting.jpg" alt="木柵福德宮樑上彩繪" onerror="this.parentElement.style.display='none'">
+          <span class="stage-tilt-caption">木柵・樑上彩繪</span>
+        </div>
+
+        <div class="stage-header">
+          <div class="stage-meta-row">
+            <span class="stage-badge">STAGE 02｜都市擴張與住宅開發</span>
+            <span class="stage-period">民國 70 年代至近年／住宅與地籍變動</span>
+          </div>
+          <h3>農地轉建地，集合住宅取代三合院</h3>
+          <p class="stage-context">隨著都市發展與人口移入，農田與三合院逐漸轉變，附近墳墓山遷走後蓋起<a class="info-link" onclick="openInfoModal('ankang')">安康社區平宅</a>，土地權屬與空間也隨之變動。</p>
+        </div>
+        <div class="dual-tracks">
+          <div class="track-card muzha">
+            <div class="track-body">
+              <div class="track-title">木柵福德宮：民國 79 年擴建與制度化</div>
+              <p>鄰近加油站、華南銀行與警察分局，後方緊鄰櫻花公園；約民國 79 年逐戶募款 400 多萬擴建，設管委會且改選送宗教課備查。</p>
+              <div class="quote-area">
+                <div class="interview-quote">
+                  「是那個主委一個一個去敲門，逐戶拜訪說我們要擴建，捐的人都有刻名。」
+                  <span class="quote-meta">—— 木柵福德宮委員與信眾</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="track-card mamingtan">
+            <div class="track-body">
+              <div class="track-title">馬明潭福德宮：產權分割與登記難題</div>
+              <p>約二三十年前改建；原無償提供廟地的老闆娘過世後，土地經繼承賣給建商成為社區共有地，改以每年回饋金留存。</p>
+              <div class="quote-area">
+                <div class="interview-quote">
+                  「那時候社區有來跟爸爸講說要拆，他說我沒辦法拆呀，不然你來拆。神明的事啊，我不會去做主拆它……後來爸爸就跟他們協商，說那是不是把廟裡平常信眾的捐贈，拿來回饋給社區。」
+                  <span class="quote-meta">—— 馬明潭土地公廟主委 高小姐</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 階段三：戲台空間為純照片靜態展示，其餘維持左右外緣斜放照片 -->
+      <div class="timeline-stage">
+        <div class="stage-tilt-photo tilt-left" title="馬明潭福德宮門神" onclick="openPhotoLightbox('mamingtan-doorgod.jpg', '馬明潭福德宮｜門神')">
+          <img src="mamingtan-doorgod.jpg" alt="馬明潭福德宮門神" onerror="this.parentElement.style.display='none'">
+          <span class="stage-tilt-caption">馬明潭・門神</span>
+        </div>
+
+        <div class="stage-tilt-photo tilt-right" title="木柵福德宮門神" onclick="openPhotoLightbox('muzha-doorgod.jpg', '木柵福德宮｜門神')">
+          <img src="muzha-doorgod.jpg" alt="木柵福德宮門神" onerror="this.parentElement.style.display='none'">
+          <span class="stage-tilt-caption">木柵・門神</span>
+        </div>
+
+        <div class="stage-header">
+          <div class="stage-meta-row">
+            <span class="stage-badge">STAGE 03｜當代更新與社群轉型</span>
+            <span class="stage-period">當代／社宅、捷運與土地募款</span>
+          </div>
+          <h3><a class="info-link" onclick="openInfoModal('social-housing')">社會住宅</a>、<a class="info-link" onclick="openInfoModal('mrt')">捷運工程</a>與新世代信眾</h3>
+          <p class="stage-context">近年社會住宅進駐與捷運工程推進，外來新住戶增加，兩座廟宇各自發展出維持香火與連結鄰里的方式。</p>
+        </div>
+        <div class="dual-tracks">
+          <div class="track-card muzha">
+            <div class="track-body">
+              <div class="track-title">木柵福德宮：傳統科儀與購地募款</div>
+              <p>初一十五免費供餐約 5、6 年，中秋連演十幾天古裝戲與歌仔戲；面對公有地與周邊地權問題，正為兩塊地募款（已募約 500 萬元）準備洽談購地。</p>
+              <div class="stage-decor-strip">
+                <img src="stage-photo.jpg" alt="木柵福德宮戲台照片" onerror="this.style.display='none'">
+              </div>
+            </div>
+          </div>
+          <div class="track-card mamingtan">
+            <div class="track-body">
+              <div class="track-title">馬明潭福德宮：巷弄裡的數位草根共管</div>
+              <p>由上班族主委與大哥分工，靠兩個 LINE 群組聯繫、改用環保香與調整燒金紙，並希望留在原地延續在地連結。</p>
+              <div class="quote-area">
+                <div class="interview-quote">
+                  「我們就是因為在這裡，我們才能叫馬明潭……如果把它搬到別的地方去，他就沒有那個地屬性。」
+                  <span class="quote-meta">—— 馬明潭土地公廟主委 高小姐</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="compare">
+    <div class="bg-decor bg-decor-compare" aria-hidden="true"></div>
+    <div class="section-title">
+      <span>CHAPTER 02</span>
+      <h2>都市化下的雙重命運：制度大廟 vs. 夾縫小廟</h2>
+    </div>
+
+    <div class="tab-buttons">
+      <button type="button" class="tab-btn active" onclick="switchTab('land', this)">1. 土地權屬與空間</button>
+      <button type="button" class="tab-btn" onclick="switchTab('org', this)">2. 組織立案與治理</button>
+      <button type="button" class="tab-btn" onclick="switchTab('env', this)">3. 社區關係與環保</button>
+    </div>
+
+    <div class="compare-grid" id="compare-content">
+      <!-- 由 JS 動態渲染分頁內容 -->
+    </div>
+  </section>
+
+  <section id="stories">
+    <div class="section-title">
+      <span>CHAPTER 03</span>
+      <h2>當代都市人的精神寄託</h2>
+    </div>
+
+    <div class="story-grid">
+      <div class="story-card-wrap align-right">
+        <div class="story-statue-badge" title="馬明潭福德宮土地公神像" onclick="openPhotoLightbox('mamingtan-statue.jpg', '馬明潭福德宮｜土地公神像', '從田埂邊小草寮一路守護聚落至今的馬明潭土地公。')">
+          <img src="mamingtan-statue.jpg" alt="馬明潭福德宮土地公神像" onerror="this.parentElement.style.display='none'">
+        </div>
+        <div class="story-card from-mamingtan">
+          <div class="story-top">
+            <span class="story-num">STORY 01</span>
+            <span class="story-temple-pill">馬明潭福德宮</span>
+          </div>
+          <h4>求抽中社會住宅的護理師</h4>
+          <p>隨著周邊從墳墓山變為公宅與社宅，三軍總醫院的護理師在登記公宅抽籤時，特地前來馬明潭土地公廟祈求，最終竟以備取資格順利選到理想的高樓層房型。</p>
+        </div>
+      </div>
+
+      <div class="story-card-wrap align-left">
+        <div class="story-statue-badge" title="木柵福德宮土地公神像" onclick="openPhotoLightbox('muzha-statue.jpg', '木柵福德宮｜土地公神像', '木柵福德宮神龕內供奉的福德正神神像。')">
+          <img src="muzha-statue.jpg" alt="木柵福德宮土地公神像" onerror="this.parentElement.style.display='none'">
+        </div>
+        <div class="story-card from-muzha">
+          <div class="story-top">
+            <span class="story-num">STORY 02</span>
+            <span class="story-temple-pill">木柵福德宮</span>
+          </div>
+          <h4>商業大樓裡的守護神</h4>
+          <p>鄰近大廟的華南銀行三樓曾被員工認為磁場「陰陰的」，煮飯阿媽表示曾看見紅色身影。起初經理不以為意，後來轉而天天到土地公廟上香祈求平安。</p>
+        </div>
+      </div>
+
+      <div class="story-card-wrap align-right">
+        <div class="story-statue-badge" title="馬明潭福德宮點燈照" onclick="openPhotoLightbox('mamingtan-lights.jpg', '馬明潭福德宮｜點燈祈福', '許多搬離木柵的舊鄰居與新世代信眾，仍會回到廟裡點燈祈求平安。')">
+          <img src="mamingtan-lights.jpg" alt="馬明潭福德宮點燈照片" onerror="this.parentElement.style.display='none'">
+        </div>
+        <div class="story-card from-mamingtan">
+          <div class="story-top">
+            <span class="story-num">STORY 03</span>
+            <span class="story-temple-pill">馬明潭福德宮</span>
+          </div>
+          <h4>搬離木柵仍回來點燈的舊鄰居</h4>
+          <p>儘管都市更新與搬遷改變了人口結構，許多已搬到大安區的舊住戶每年仍會回來點燈；近兩年二、三十歲的年輕上班族與投資失利求心安的信眾也明顯增加。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 團隊分工表 -->
+  <section id="credits">
+    <div class="section-title">
+      <span>TEAM CREDITS</span>
+      <h2>團隊分工表</h2>
+    </div>
+
+    <div class="credits-grid">
+      <div class="credit-card mamingtan-credit">
+        <h3>馬明潭田調</h3>
+        <ul class="credit-list">
+          <li>
+            <span class="credit-role">1. 訪問廟方＋資料整理</span>
+            <span class="credit-name">陳希怡</span>
+          </li>
+          <li>
+            <span class="credit-role">2. 訪問里長＋資料整理</span>
+            <span class="credit-name">拉嫫</span>
+          </li>
+          <li>
+            <span class="credit-role">3. 帶參訪</span>
+            <span class="credit-name">詹詠喻</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="credit-card">
+        <h3>木柵田調</h3>
+        <ul class="credit-list">
+          <li>
+            <span class="credit-role">1. 訪問廟方＋資料整理</span>
+            <span class="credit-name">尹以善</span>
+          </li>
+          <li>
+            <span class="credit-role">2. 訪問里長＋資料整理</span>
+            <span class="credit-name">羅麗行</span>
+          </li>
+          <li>
+            <span class="credit-role">3. 帶參訪</span>
+            <span class="credit-name">王妤安</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="credit-card web-credit">
+        <h3>網站製作</h3>
+        <ul class="credit-list">
+          <li>
+            <span class="credit-role">1. 網站製作</span>
+            <span class="credit-name">周昱均</span>
+          </li>
+          <li>
+            <span class="credit-role">2. 網站製作</span>
+            <span class="credit-name">范綱純</span>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 點擊文字或小圖後跳出的視窗 -->
+  <div class="modal-backdrop" id="infoModal" onclick="handleBackdropClick(event)">
+    <div class="modal-box" id="modalBox" role="dialog" aria-modal="true" aria-labelledby="modalEyebrow">
+      <button type="button" class="modal-top-close" onclick="closeInfoModal()" aria-label="關閉視窗">×</button>
+      <div class="modal-eyebrow" id="modalEyebrow">地方文史背景</div>
+      <h3 id="modalTitle">標題</h3>
+      <div class="modal-photo-wrap" id="modalPhotoWrap">
+        <img id="modalPhotoImg" src="" alt="" onerror="document.getElementById('modalPhotoWrap').classList.remove('has-photo')">
+      </div>
+      <p id="modalBody">內容</p>
+      <div class="modal-note" id="modalNote"></div>
+      <div class="modal-source" id="modalSource">出處</div>
+      <button type="button" class="modal-close-btn" onclick="closeInfoModal()">關閉</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>國立政治大學「台灣民俗實務：調查與展示」課程線上策展</p>
+  </footer>
+
+  <script>
+    const infoNotes = {
+      'cement-pillar': {
+        photoOnly: true,
+        eyebrow: '田調實拍',
+        photoSrc: 'cement-pillar.jpg',
+        photoAlt: '田調實拍照片'
+      },
+      'muzha-age': {
+        eyebrow: '地方文史背景',
+        title: '木柵地區聚落開墾與地方沿革',
+        body: '清乾隆元年（1736 年），安溪移民於萬盛庄北（今公館一帶）設館拓墾，揭開拳山地區開墾的序幕。隨後墾民沿景美溪推進木柵，在農耕與水利開發中聚集成庄。建於乾隆 6 年（1741 年）的木柵福德宮，便誕生在這段拓墾初期，守望地方。',
+        note: '地方口傳常稱廟史「三百多年」；依乾隆 6 年（1741 年）建廟記載換算，距今（2026 年）為 285 年。',
+        source: '資料來源：木柵文史工作室（文山鄉土教育網）〈行政沿革〉、臺北市文山區公所《文教篇・宗教信仰》'
+      },
+      'tea': {
+        eyebrow: '木柵茶業脈絡',
+        title: '木柵鐵觀音的落地生根',
+        body: '木柵鐵觀音茶的在地脈絡可追溯至早期茶作與試種階段；至 1919 年前後，張迺妙、張迺乾兄弟自福建安溪引進茶苗，種植於木柵樟湖山（今文山區指南里）一帶。因山區土質與氣候適宜，逐步發展出重發酵、反覆焙揉的製茶工藝，形塑出木柵山區重要的茶業與地方特色。',
+        source: '資料來源：整理自文化部《國家文化記憶庫》〈臺灣各地區茶葉特色—臺北市木柵鐵觀音茶〉、張迺妙茶師紀念館文史資料'
+      },
+      'ankang': {
+        eyebrow: '都市更新脈絡',
+        title: '安康平宅與改建歷程',
+        body: '安康平宅自 1970 年代起興建，長期安置弱勢家戶、退伍榮民與新住民，見證木柵一帶從山坡與平宅聚落走向都市更新的過程；2014 年起陸續拆除並原址改建。',
+        note: '補充平宅興建與拆除改建的公開時程，可補上訪談中未細談的公共住宅演進脈絡。',
+        source: '資料來源：國立政治大學文山共好USR計畫〈再見安康告別晚會〉；Right Plus 多扶事業〈【專題｜安康熄燈】〉'
+      },
+      'social-housing': {
+        eyebrow: '都市更新脈絡',
+        title: '興隆社會住宅與當代住戶轉型',
+        body: '安康平宅原址改建為興隆公宅／社會住宅，居民自 2016 年起分批遷入；隨著社會住宅啟用與新住戶移入，周邊聚落人口與生活型態也隨之轉變。',
+        source: '資料來源：臺北市政府都市發展局／興隆社會住宅公開資訊；國立政治大學文山共好USR計畫相關資料'
+      },
+      'mrt': {
+        eyebrow: '交通建設脈絡',
+        title: '台北捷運環狀線南環段路線',
+        body: '捷運環狀線南環段自文湖線動物園站出發，行經新光路、秀明路、木新路與木柵路一帶，並穿越景美溪銜接環狀線第一階段大坪林站，串聯文山區與大台北捷運路網。隨著工程推進與沿線交通調整，木柵的街區空間與生活節奏也持續迎來新一輪轉變。',
+        source: '資料來源：新北市政府捷運工程局〈環狀線(南環段/北環段)〉、臺北市捷運工程局環狀線南北環計畫資料'
+      }
+    };
+
+    function openInfoModal(key) {
+      const item = infoNotes[key];
+      if (!item) return;
+
+      const modalBox = document.getElementById('modalBox');
+      modalBox.classList.toggle('photo-only', Boolean(item.photoOnly));
+
+      document.getElementById('modalEyebrow').textContent = item.eyebrow || '地方文史背景';
+
+      const titleEl = document.getElementById('modalTitle');
+      if (item.title) {
+        titleEl.textContent = item.title;
+        titleEl.style.display = 'block';
+      } else {
+        titleEl.textContent = '';
+        titleEl.style.display = 'none';
+      }
+
+      const photoWrap = document.getElementById('modalPhotoWrap');
+      const photoImg = document.getElementById('modalPhotoImg');
+      if (item.photoSrc) {
+        photoImg.src = item.photoSrc;
+        photoImg.alt = item.photoAlt || item.eyebrow || '田調實拍';
+        photoWrap.classList.add('has-photo');
+      } else {
+        photoImg.removeAttribute('src');
+        photoImg.alt = '';
+        photoWrap.classList.remove('has-photo');
+      }
+
+      const bodyEl = document.getElementById('modalBody');
+      if (item.body) {
+        bodyEl.textContent = item.body;
+        bodyEl.style.display = 'block';
+      } else {
+        bodyEl.textContent = '';
+        bodyEl.style.display = 'none';
+      }
+
+      const noteEl = document.getElementById('modalNote');
+      if (item.note) {
+        noteEl.innerHTML = `<strong>註：</strong>${item.note}`;
+        noteEl.style.display = 'block';
+      } else {
+        noteEl.innerHTML = '';
+        noteEl.style.display = 'none';
+      }
+
+      const sourceEl = document.getElementById('modalSource');
+      if (item.source) {
+        sourceEl.textContent = item.source;
+        sourceEl.style.display = 'block';
+      } else {
+        sourceEl.textContent = '';
+        sourceEl.style.display = 'none';
+      }
+
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    function openPhotoLightbox(photoSrc, title, caption) {
+      const modalBox = document.getElementById('modalBox');
+      modalBox.classList.add('photo-only');
+
+      document.getElementById('modalEyebrow').textContent = '田調實拍影像';
+
+      const titleEl = document.getElementById('modalTitle');
+      titleEl.textContent = title || '';
+      titleEl.style.display = title ? 'block' : 'none';
+
+      const photoWrap = document.getElementById('modalPhotoWrap');
+      const photoImg = document.getElementById('modalPhotoImg');
+      photoImg.src = photoSrc;
+      photoImg.alt = title || '田調實拍照片';
+      photoWrap.classList.add('has-photo');
+
+      const bodyEl = document.getElementById('modalBody');
+      bodyEl.textContent = caption || '';
+      bodyEl.style.display = caption ? 'block' : 'none';
+
+      document.getElementById('modalNote').style.display = 'none';
+      document.getElementById('modalSource').style.display = 'none';
+
+      document.getElementById('infoModal').classList.add('open');
+    }
+
+    function closeInfoModal() {
+      document.getElementById('infoModal').classList.remove('open');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'infoModal') {
+        closeInfoModal();
+      }
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeInfoModal();
+      }
+    });
+
+    const data = {
+      land: {
+        big: {
+          badge: "木柵大廟｜街區節點與既有規模",
+          title: "在都市街區中延續的空間基礎",
+          p1: "<strong>街區與空間條件：</strong>位於木柵較熱鬧的街區生活圈旁，鄰近銀行、加油站、警分局與公園，早年也歷經逐戶募款擴建，具備較穩定的香火與空間規模。",
+          p2: "<strong>開發下的空間課題：</strong>身處高度開發的市區地段，同樣會面對周邊地權與空間受限等現實考驗，需仰賴既有香火與資源能量維持運作。"
+        },
+        small: {
+          badge: "馬明潭小廟｜土地轉移與社區共有地",
+          title: "從無償用地到「回饋金」換取留存",
+          p1: "<strong>地權易手與生存條件：</strong>原無償提供廟地的地主過世後，土地繼承賣給建商成為社區共有地；廟方改以每年回饋金（約 5 萬至 8 萬元）與社區協商留存，水電也需向社區借用。",
+          p2: "<strong>開發逼近的場地限制：</strong>隨著周邊土地整合與開發推進，廟前空地未來難以再搭大戲台，廟方也預先構想改以兩三人的小型掌中戲因應場地變化。"
+        }
+      },
+      org: {
+        big: {
+          badge: "木柵大廟｜制度化分工",
+          title: "較完整的組織架構與報備流程",
+          p1: "<strong>正式職務與制度運作：</strong>設有主委、總幹事、常務等分工，改選名冊需送交市政府宗教業務單位備查，運作較具制度化規模。",
+          p2: "<strong>日常秩序與管理：</strong>點燈、會務與安全管理（如裝設監視器防範香油錢遭竊）有較固定的運作基礎。"
+        },
+        small: {
+          badge: "馬明潭小廟｜未立案與彈性共管",
+          title: "土地與立案門檻下的草根應變",
+          p1: "<strong>立案卡關與帳務自律：</strong>因缺乏土地所有權且社團法人設立門檻高，目前尚未立案，主要由上班族主委與大哥利用下班時間分工、記帳維持運作。",
+          p2: "<strong>新世代與社群連結：</strong>靠兩個 LINE 群組維繫聯繫；面對人口汰換與誦經團高齡化，仍設法在有限人力下維持日常香火與信眾互動。"
+        }
+      },
+      env: {
+        big: {
+          badge: "木柵大廟｜傳統節慶與人潮",
+          title: "依托聚落人流的傳統科儀延續",
+          p1: "<strong>常態祭祀與供餐：</strong>初一、十五及初二、十六信眾往來頻繁，維持免費供餐等傳統做法，延續大廟與地方日常生活的連結。",
+          p2: "<strong>大型節慶與戲曲：</strong>每年農曆十一月誦經換燈，中秋節連演十幾天古裝戲與歌仔戲，保留較完整的傳統廟會節慶樣貌。"
+        },
+        small: {
+          badge: "馬明潭小廟｜守住原地與減法調適",
+          title: "不搬離「馬明潭」的在地堅持與調整",
+          p1: "<strong>融入新社區的減法做法：</strong>為減少與新住戶的生活摩擦，調整燒金紙時段與集中處理、改用環保香並改善排風，普渡物資也改為較輕便的小包裝。",
+          p2: "<strong>地名與在地的不可替代性：</strong>即使周邊歷經平宅、社宅與開發變遷，廟方仍希望留在原地，因為「在這裡才能叫馬明潭」，搬離就失去了這份地景與在地屬性。"
+        }
+      }
+    };
+
+    function switchTab(key, buttonEl) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      if (buttonEl) {
+        buttonEl.classList.add('active');
+      }
+
+      const item = data[key];
+      document.getElementById('compare-content').innerHTML = `
+        <div class="temple-card">
+          <span class="temple-badge">${item.big.badge}</span>
+          <h3>${item.big.title}</h3>
+          <p class="temple-point">${item.big.p1}</p>
+          <p class="temple-point">${item.big.p2}</p>
+        </div>
+        <div class="temple-card small-temple">
+          <span class="temple-badge">${item.small.badge}</span>
+          <h3>${item.small.title}</h3>
+          <p class="temple-point">${item.small.p1}</p>
+          <p class="temple-point">${item.small.p2}</p>
+        </div>
+      `;
+    }
+
+    // 初始化載入第一個分頁
+    switchTab('land', document.querySelector('.tab-btn'));
+  </script>
+</body>
+</html>
